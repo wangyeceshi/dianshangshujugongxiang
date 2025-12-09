@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商信息共享平台 - E-Commerce Data Sharing Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-share-nodes"></i>
+                <span>电商共享平台</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="active">控制台</a></li>
+                <li><a href="#traffic">流量共享</a></li>
+                <li><a href="#products">商品信息</a></li>
+                <li><a href="#analytics">数据分析</a></li>
+                <li><a href="#partners">合作伙伴</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">5</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=667eea&color=fff" alt="User">
+                    <span>管理员</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>快速访问</h3>
+                <ul class="sidebar-menu">
+                    <li class="active">
+                        <i class="fas fa-chart-line"></i>
+                        <span>实时监控</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>流量调度</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-box"></i>
+                        <span>商品库</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-database"></i>
+                        <span>数据同步</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-cog"></i>
+                        <span>系统设置</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3>平台状态</h3>
+                <div class="status-card">
+                    <div class="status-item">
+                        <span class="status-dot online"></span>
+                        <span>京东</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-dot online"></span>
+                        <span>淘宝</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-dot online"></span>
+                        <span>拼多多</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-dot warning"></span>
+                        <span>唯品会</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="content">
+            <!-- 统计卡片 -->
+            <div class="stats-grid">
+                <div class="stat-card gradient-1">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>实时在线用户</h3>
+                        <p class="stat-number" id="onlineUsers">2,847,392</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 12.5%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card gradient-2">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>共享商品数</h3>
+                        <p class="stat-number">15,892,456</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 8.3%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card gradient-3">
+                    <div class="stat-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>流量分配 (GB/s)</h3>
+                        <p class="stat-number" id="trafficRate">458.7</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 23.1%
+                        </span>
+                    </div>
+                </div>
+                <div class="stat-card gradient-4">
+                    <div class="stat-icon">
+                        <i class="fas fa-sync"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>数据同步率</h3>
+                        <p class="stat-number">99.8%</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-check"></i> 正常
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实时流量监控 -->
+            <div class="dashboard-row">
+                <div class="chart-card large">
+                    <div class="card-header">
+                        <h2>实时流量监控</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon"><i class="fas fa-download"></i></button>
+                            <button class="btn-icon"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #667eea;"></span>
+                            <span>京东</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #f093fb;"></span>
+                            <span>淘宝</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #4facfe;"></span>
+                            <span>拼多多</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card small">
+                    <div class="card-header">
+                        <h2>平台分布</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="platformChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 商品信息共享 -->
+            <div class="dashboard-row">
+                <div class="data-card">
+                    <div class="card-header">
+                        <h2>热门商品共享</h2>
+                        <select class="filter-select">
+                            <option>全部平台</option>
+                            <option>京东</option>
+                            <option>淘宝</option>
+                            <option>拼多多</option>
+                        </select>
+                    </div>
+                    <div class="product-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>商品ID</th>
+                                    <th>商品名称</th>
+                                    <th>来源平台</th>
+                                    <th>共享次数</th>
+                                    <th>实时价格</th>
+                                    <th>库存状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody">
+                                <!-- 动态生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 流量调度控制 -->
+            <div class="dashboard-row">
+                <div class="control-card">
+                    <div class="card-header">
+                        <h2>智能流量调度</h2>
+                        <button class="btn-primary">
+                            <i class="fas fa-magic"></i> 自动优化
+                        </button>
+                    </div>
+                    <div class="traffic-control">
+                        <div class="platform-control">
+                            <div class="platform-header">
+                                <img src="https://ui-avatars.com/api/?name=JD&background=e3342f&color=fff" alt="京东">
+                                <div>
+                                    <h3>京东</h3>
+                                    <p>当前负载: <span class="load-value">78%</span></p>
+                                </div>
+                            </div>
+                            <div class="slider-container">
+                                <input type="range" class="traffic-slider" min="0" max="100" value="78">
+                                <div class="slider-labels">
+                                    <span>0%</span>
+                                    <span>50%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="platform-control">
+                            <div class="platform-header">
+                                <img src="https://ui-avatars.com/api/?name=TB&background=ff6a00&color=fff" alt="淘宝">
+                                <div>
+                                    <h3>淘宝</h3>
+                                    <p>当前负载: <span class="load-value">92%</span></p>
+                                </div>
+                            </div>
+                            <div class="slider-container">
+                                <input type="range" class="traffic-slider" min="0" max="100" value="92">
+                                <div class="slider-labels">
+                                    <span>0%</span>
+                                    <span>50%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="platform-control">
+                            <div class="platform-header">
+                                <img src="https://ui-avatars.com/api/?name=PDD&background=e02e24&color=fff" alt="拼多多">
+                                <div>
+                                    <h3>拼多多</h3>
+                                    <p>当前负载: <span class="load-value">65%</span></p>
+                                </div>
+                            </div>
+                            <div class="slider-container">
+                                <input type="range" class="traffic-slider" min="0" max="100" value="65">
+                                <div class="slider-labels">
+                                    <span>0%</span>
+                                    <span>50%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据同步状态 -->
+            <div class="dashboard-row">
+                <div class="sync-card">
+                    <div class="card-header">
+                        <h2>数据同步状态</h2>
+                        <div class="sync-status">
+                            <span class="status-indicator active"></span>
+                            <span>实时同步中</span>
+                        </div>
+                    </div>
+                    <div class="sync-timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-icon"><i class="fas fa-check"></i></div>
+                            <div class="timeline-content">
+                                <h4>商品信息同步</h4>
+                                <p>已同步 15,892,456 件商品</p>
+                                <span class="timeline-time">2分钟前</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-icon"><i class="fas fa-check"></i></div>
+                            <div class="timeline-content">
+                                <h4>价格数据更新</h4>
+                                <p>已更新 8,234,123 条价格信息</p>
+                                <span class="timeline-time">5分钟前</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item active">
+                            <div class="timeline-icon"><i class="fas fa-sync fa-spin"></i></div>
+                            <div class="timeline-content">
+                                <h4>库存状态同步</h4>
+                                <p>正在同步库存数据...</p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 67%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item pending">
+                            <div class="timeline-icon"><i class="fas fa-clock"></i></div>
+                            <div class="timeline-content">
+                                <h4>用户行为分析</h4>
+                                <p>等待同步...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-card">
+                    <div class="card-header">
+                        <h2>系统告警</h2>
+                    </div>
+                    <div class="alert-list">
+                        <div class="alert-item warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <h4>流量峰值预警</h4>
+                                <p>淘宝平台流量即将达到阈值</p>
+                                <span>5分钟前</span>
+                            </div>
+                        </div>
+                        <div class="alert-item info">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <h4>数据同步完成</h4>
+                                <p>京东商品数据已完成同步</p>
+                                <span>10分钟前</span>
+                            </div>
+                        </div>
+                        <div class="alert-item success">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>系统优化完成</h4>
+                                <p>流量分配策略已优化</p>
+                                <span>15分钟前</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 浮动操作按钮 -->
+    <div class="fab-container">
+        <button class="fab" id="mainFab">
+            <i class="fas fa-plus"></i>
+        </button>
+        <div class="fab-options" id="fabOptions">
+            <button class="fab-option" title="添加平台">
+                <i class="fas fa-store"></i>
+            </button>
+            <button class="fab-option" title="导入数据">
+                <i class="fas fa-file-import"></i>
+            </button>
+            <button class="fab-option" title="生成报告">
+                <i class="fas fa-file-alt"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
